@@ -1,0 +1,2329 @@
+<?php
+/**
+ * index.php — Munnar Galaxy Homestay WordPress Theme
+ * Main template file — all sections included here.
+ */
+
+get_header();
+?>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="<?php echo esc_url(get_theme_mod('site_logo', get_template_directory_uri().'/assets/images/logo.png')); ?>" alt="Munnar Galaxy Homestay Logo" style="height:52px;width:52px;object-fit:contain;border-radius:50%;flex-shrink:0;">
+    <div style="display:flex;flex-direction:column;line-height:1;">
+      <span class="name">Munnar Galaxy</span>
+      <span style="font-size:0.6rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-family:'Jost',sans-serif;">Homestay</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a data-section="home" onclick="showSection('home');closeMenu()">Home</a></li>
+    <li><a data-section="about" onclick="showSection('about');closeMenu()">About</a></li>
+    <li><a data-section="accommodation" onclick="showSection('accommodation');closeMenu()">Accommodation</a></li>
+    <li class="nav-dropdown">
+      <a data-section="things-to-do" onclick="showSection('things-to-do');closeMenu()">Things To Do</a>
+      <ul class="nav-sub">
+        <li><a onclick="showSection('things-to-do');closeMenu()">Overview</a></li>
+        <li><a onclick="showSection('activity');closeMenu()">Activities</a></li>
+        <li><a onclick="showSection('places');closeMenu()">Places To Visit</a></li>
+        <li><a onclick="showSection('places');setTimeout(()=>{switchPlaceTab(document.querySelector('.places-filter-btn:last-child'),'jeepsafari')},100);closeMenu()">Jeep Safari</a></li>
+      </ul>
+    </li>
+    <li><a data-section="blog" onclick="showSection('blog');closeMenu()">Blog</a></li>
+    <li><a data-section="gallery" onclick="showSection('gallery');closeMenu()">Gallery</a></li>
+    <li><a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <!-- HERO CAROUSEL -->
+  <div class="hero-slider" id="heroSlider">
+
+    <!-- SLIDES -->
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1609766857478-6bc7d78bb4e7?w=1800&q=85')">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800&q=85')">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1800&q=85')">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85')">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=85')">
+      <div class="slide-overlay"></div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="stars-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ Munnar, Kerala, India ✦</p>
+      <h1 class="hero-title">Where the Hills<em>Meet the Stars</em></h1>
+      <p class="hero-sub">Premium Homestay infront of the mountain</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('accommodation')">Explore Rooms</button>
+        <button class="btn-outline" onclick="showSection('contact')">Book Your Stay</button>
+      </div>
+    </div>
+
+    <!-- PREV / NEXT ARROWS -->
+    <button class="slider-arrow slider-prev" onclick="moveSlide(-1)" aria-label="Previous">&#8249;</button>
+    <button class="slider-arrow slider-next" onclick="moveSlide(1)" aria-label="Next">&#8250;</button>
+
+    <!-- DOTS -->
+    <div class="slider-dots" id="sliderDots">
+      <span class="slider-dot active" onclick="goToSlide(0)"></span>
+      <span class="slider-dot" onclick="goToSlide(1)"></span>
+      <span class="slider-dot" onclick="goToSlide(2)"></span>
+      <span class="slider-dot" onclick="goToSlide(3)"></span>
+      <span class="slider-dot" onclick="goToSlide(4)"></span>
+    </div>
+
+    <!-- SLIDE CAPTIONS -->
+    <div class="slider-captions">
+      <div class="slide-caption active">Munnar Tea Estates at Dawn</div>
+      <div class="slide-caption">Rolling Hills of Eravikulam</div>
+      <div class="slide-caption">Mist Over the Tea Gardens</div>
+      <div class="slide-caption">The Highlands at Sunrise</div>
+      <div class="slide-caption">Trekking Through Shola Forests</div>
+    </div>
+
+    <!-- SCROLL HINT -->
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <div class="feature-label">Altitude</div>
+      <div class="feature-value">6,000 ft ASL</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌡️</div>
+      <div class="feature-label">Climate</div>
+      <div class="feature-value">12°C – 25°C</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🏡</div>
+      <div class="feature-label">Rooms</div>
+      <div class="feature-value">8 Rooms</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">⭐</div>
+      <div class="feature-label">Rating</div>
+      <div class="feature-value">4.9 / 5.0</div>
+    </div>
+  </div>
+
+  <!-- MINI ABOUT ON HOME -->
+  <div style="background:var(--dark); padding: 6rem 2rem;">
+    <div style="max-width:900px; margin:0 auto; text-align:center;">
+      <p class="section-eyebrow">Welcome to Munnar Galaxy Homestay</p>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">A Sanctuary Nestled in <em>Misty Mountains</em></h2>
+      <div class="section-divider"></div>
+      <p style="margin-top:2rem; color:rgba(245,240,232,0.7); line-height:2; font-size:1rem; font-weight:300; max-width:700px; margin-left:auto; margin-right:auto;">
+        Perched among Munnar's legendary tea estates, Munnar Galaxy Homestay is a handcrafted sanctuary where colonial-era charm meets modern comfort. Wake up to rolling emerald hills, sip fresh-brewed Munnar tea on your private balcony, and fall asleep under a canopy of stars. This is the Kerala highlands as they were meant to be experienced.
+      </p>
+      <div style="display:flex; justify-content:center; gap:2rem; margin-top:3rem; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showSection('about')">Our Story</button>
+        <button class="btn-outline" onclick="showSection('things-to-do')">What To Do</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME TESTIMONIAL -->
+  <div style="background:var(--forest); padding:5rem 2rem; text-align:center; border-top:1px solid rgba(201,168,76,0.15);">
+    <div style="max-width:700px; margin:0 auto;">
+      <span style="font-size:2rem; color:var(--gold); letter-spacing:8px;">✦ ✦ ✦ ✦ ✦</span>
+      <blockquote style="font-family:'Cormorant Garamond',serif; font-size:1.6rem; color:var(--white); font-style:italic; margin:1.5rem 0; line-height:1.5; font-weight:300;">
+        "The most magical place we've ever stayed. Waking up to fog rolling over the tea gardens was absolutely surreal. We'll be back every year."
+      </blockquote>
+      <p style="font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold);">— Priya & Rohit Menon, Kochi</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about"><span class="sec-anchor" id="anchor-about"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">Rooted in the <em>Hills of Munnar</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-images">
+        <div class="about-badge">
+          <span class="num">15+</span>
+          <span class="txt">Years of Hospitality</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=80" alt="Homestay" class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80" alt="Tea Garden" class="about-img-accent">
+      </div>
+      <div class="about-text">
+        <p>Munnar Galaxy Homestay was born from a simple dream — to share the unmatched beauty of the Munnar highlands with travellers seeking something more authentic than a hotel stay. Founded by the Thomas family in 2009, our homestay is a labor of love set within our own 3-acre property bordering a working tea estate.</p>
+        <p>Every corner of our homestay tells a story. The furniture is handcrafted from local rosewood, the walls adorned with art from Kerala artisans, and the gardens tended with the same care that generations of our family have given to this land.</p>
+        <p>We believe hospitality is personal. Our team — mostly family — ensures that every guest is welcomed not as a customer, but as a friend. From home-cooked Kerala meals to guided walks through the mist, every experience is curated with heart.</p>
+        <div class="about-highlights">
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Home-cooked Kerala cuisine</span></div>
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Private tea garden access</span></div>
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Bonfire evenings</span></div>
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Guided nature walks</span></div>
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Stargazing sessions</span></div>
+          <div class="highlight-item"><div class="highlight-dot"></div><span class="highlight-text">Eco-friendly practices</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMMODATION -->
+<section id="accommodation"><span class="sec-anchor" id="anchor-accommodation"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Rooms</p>
+      <h2 class="section-title">Where Comfort Meets <em>the Clouds</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="rooms-grid">
+
+      <!-- ROOM 1 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="Tea Mist Suite" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Signature Room</p>
+          <h3 class="room-name">Tea Mist Suite</h3>
+          <p class="room-desc">A spacious suite with panoramic views of the tea gardens. Wake to misty mornings and golden sunsets from your private balcony.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹4,500</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 2 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1587985064135-0366536eab42?w=700&q=80" alt="Forest Nest" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Classic Room</p>
+          <h3 class="room-name">Forest Nest</h3>
+          <p class="room-desc">Tucked into the treeline, this cozy room offers a serene forest canopy view and the constant music of Kerala's birds and breeze.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹3,200</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 3 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=80" alt="Galaxy Loft" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Premium Loft</p>
+          <h3 class="room-name">Galaxy Loft</h3>
+          <p class="room-desc">Our premium double-level loft with a skylight roof — perfect for stargazers. Sleeps up to 4, ideal for families and friends.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹6,800</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 4 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=700&q=80" alt="Misty Valley Room" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Deluxe Room</p>
+          <h3 class="room-name">Misty Valley Room</h3>
+          <p class="room-desc">Overlooking the sweeping Munnar valley, this deluxe room features warm wooden interiors and a private sit-out draped in morning mist.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹3,800</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 5 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80" alt="Cardamom Cottage" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Private Cottage</p>
+          <h3 class="room-name">Cardamom Cottage</h3>
+          <p class="room-desc">A standalone cottage nestled among cardamom and pepper vines. Enjoy ultimate privacy, a garden sit-out and the fragrance of spice in the air.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹5,500</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 6 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700&q=80" alt="Highland Family Suite" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Family Suite</p>
+          <h3 class="room-name">Highland Family Suite</h3>
+          <p class="room-desc">Designed for families, this spacious suite has two connected bedrooms, a shared living area and panoramic hill views — everything to make your family holiday unforgettable.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹7,500</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 7 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=700&q=80" alt="Sunrise Retreat" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Superior Room</p>
+          <h3 class="room-name">Sunrise Retreat</h3>
+          <p class="room-desc">East-facing and perfectly positioned to catch Munnar's legendary sunrise, this room floods with golden light every morning. A romantic haven for couples.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹4,200</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOM 8 -->
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80" alt="Waterfall Wing" class="room-img">
+        </div>
+        <div class="room-body">
+          <p class="room-type">Classic Room</p>
+          <h3 class="room-name">Waterfall Wing</h3>
+          <p class="room-desc">Fall asleep to the distant sound of cascading water from this cozy room that faces Munnar's misty hillside streams. Simple, serene and utterly peaceful.</p>
+          <div class="room-amenities">
+            <span class="amenity-tag">Private Balcony</span>
+            <span class="amenity-tag">Mountain View</span>
+            <span class="amenity-tag">Free Wi-Fi</span>
+            <span class="amenity-tag">Hot Water</span>
+          </div>
+          <div class="room-price">
+            <div><div class="price-val">₹2,800</div><div class="price-label">per night</div></div>
+            <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="btn-sm">Reserve</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section id="things-to-do"><span class="sec-anchor" id="anchor-things-to-do"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Experiences</p>
+      <h2 class="section-title">Explore the <em>Highlands</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="activities-grid">
+      <div class="activity-card tall">
+        <img src="<?php echo esc_url(get_theme_mod('activity_img_1', get_template_directory_uri().'/assets/images/activity-1.jpg')); ?>" alt="Tea Plantation Walk" class="activity-img">
+        <div class="activity-overlay">
+          <p class="activity-no">01</p>
+          <h3 class="activity-name">Tea Plantation Walks</h3>
+          <p class="activity-desc">Stroll through rolling emerald tea gardens at sunrise, guided by our estate expert. Learn how Munnar's famous tea is grown, harvested, and processed — and taste it fresh from the leaf.</p>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img src="<?php echo esc_url(get_theme_mod('activity_img_2', get_template_directory_uri().'/assets/images/activity-2.jpg')); ?>" alt="Trekking" class="activity-img">
+        <div class="activity-overlay">
+          <p class="activity-no">02</p>
+          <h3 class="activity-name">Mountain Trekking</h3>
+          <p class="activity-desc">Trek to Anamudi Peak, Meesapulimala, and hidden viewpoints through shola forests.</p>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img src="<?php echo esc_url(get_theme_mod('activity_img_3', get_template_directory_uri().'/assets/images/activity-3.jpg')); ?>" alt="Stargazing" class="activity-img">
+        <div class="activity-overlay">
+          <p class="activity-no">03</p>
+          <h3 class="activity-name">Stargazing Nights</h3>
+          <p class="activity-desc">At 6,000 ft, away from city lights, the Munnar sky is a galaxy of its own. Guided sessions with a telescope provided.</p>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img src="<?php echo esc_url(get_theme_mod('activity_img_4', get_template_directory_uri().'/assets/images/activity-4.jpg')); ?>" alt="Waterfall" class="activity-img">
+        <div class="activity-overlay">
+          <p class="activity-no">04</p>
+          <h3 class="activity-name">Waterfall Excursions</h3>
+          <p class="activity-desc">Visit Attukad, Lakkam and Chinnakanal waterfalls — breathtaking cascades hidden in the Western Ghats.</p>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img src="<?php echo esc_url(get_theme_mod('activity_img_5', get_template_directory_uri().'/assets/images/activity-5.jpg')); ?>" alt="Kerala Cooking" class="activity-img">
+        <div class="activity-overlay">
+          <p class="activity-no">05</p>
+          <h3 class="activity-name">Kerala Cooking Class</h3>
+          <p class="activity-desc">Join our host family in the kitchen to learn authentic Kerala recipes — appam, fish curry, puttu and more.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ACTIVITY -->
+<section id="activity"><span class="sec-anchor" id="anchor-activity"></span>
+
+  <!-- HERO BANNER -->
+  <div class="activity-page-hero">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800&q=85" alt="Munnar Activities">
+    <div class="activity-page-hero-overlay"></div>
+    <div class="activity-page-hero-text">
+      <p>✦ Munnar Galaxy Homestay</p>
+      <h1>Activities &amp; <em>Experiences</em></h1>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="act-back" onclick="showSection('things-to-do')">← Back to Things To Do</span>
+  </div>
+
+  <!-- HIGHLIGHTS STRIP -->
+  <div class="act-highlights">
+    <div class="act-highlight">
+      <div class="act-highlight-icon">🏔️</div>
+      <div class="act-highlight-val">12+</div>
+      <div class="act-highlight-label">Activities</div>
+    </div>
+    <div class="act-highlight">
+      <div class="act-highlight-icon">🌿</div>
+      <div class="act-highlight-val">6000ft</div>
+      <div class="act-highlight-label">Elevation</div>
+    </div>
+    <div class="act-highlight">
+      <div class="act-highlight-icon">⭐</div>
+      <div class="act-highlight-val">Expert</div>
+      <div class="act-highlight-label">Local Guides</div>
+    </div>
+    <div class="act-highlight">
+      <div class="act-highlight-icon">📅</div>
+      <div class="act-highlight-val">All Year</div>
+      <div class="act-highlight-label">Available</div>
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="act-tabs">
+    <button class="act-tab active" onclick="switchActTab(this,'adventure')">🏕️ Adventure</button>
+    <button class="act-tab" onclick="switchActTab(this,'nature')">🌿 Nature & Wellness</button>
+    <button class="act-tab" onclick="switchActTab(this,'culture')">🎨 Culture & Food</button>
+    <button class="act-tab" onclick="switchActTab(this,'sightseeing')">📍 Sightseeing</button>
+  </div>
+
+  <!-- ADVENTURE PANEL -->
+  <div class="act-panel active" id="act-adventure">
+    <div class="act-list">
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Mountain Trekking" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Adventure</div>
+          <div class="act-difficulty hard">⬤ Challenging</div>
+          <h3 class="act-item-title">Anamudi Peak Trek</h3>
+          <p class="act-item-desc">Standing at 2,695 m, Anamudi is the highest peak in South India. Our expert guides lead you through dense shola forests, grasslands and rocky ridgelines to the summit — where the entire Western Ghats unfolds before you. A bucket-list experience for serious trekkers.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">Full Day (8–10 hrs)</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Distance</span><span class="act-meta-val">~14 km round trip</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Best Season</span><span class="act-meta-val">Oct – Mar</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item reverse">
+        <div class="act-item-img-wrap">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Meesapulimala Trek" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Adventure</div>
+          <div class="act-difficulty moderate">⬤ Moderate</div>
+          <h3 class="act-item-title">Meesapulimala Sunrise Trek</h3>
+          <p class="act-item-desc">Begin before dawn and climb through rolling montane grasslands to catch the sunrise from the second highest peak in Kerala. The mist, the silence and the golden light make this a truly magical highland experience.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">5–6 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Start Time</span><span class="act-meta-val">4:30 AM</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Best Season</span><span class="act-meta-val">Nov – Feb</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-7.jpg" alt="Camping" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Adventure</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Overnight Camping Under the Stars</h3>
+          <p class="act-item-desc">Set up camp on a private highland clearing above the homestay. Bonfire, barbecue, storytelling and a sky full of stars — no light pollution, just the Milky Way and mountain silence. Tents, sleeping bags and dinner all arranged by us.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">Overnight</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Tent, Dinner, Breakfast</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Group Size</span><span class="act-meta-val">2 – 12 people</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NATURE & WELLNESS PANEL -->
+  <div class="act-panel" id="act-nature">
+    <div class="act-list">
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-8.jpg" alt="Tea Walk" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Nature</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Guided Tea Plantation Walk</h3>
+          <p class="act-item-desc">Stroll through Munnar's famous tea estates with our in-house estate expert. Learn about the history of tea cultivation in the Western Ghats, watch pickers at work, and end with a fresh-brewed cup straight from the garden. Best done at sunrise when the mist still clings to the slopes.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">2 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Guide + Tea Tasting</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Best Time</span><span class="act-meta-val">6:00 – 8:00 AM</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item reverse">
+        <div class="act-item-img-wrap">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80" alt="Stargazing" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Wellness</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Stargazing &amp; Telescope Sessions</h3>
+          <p class="act-item-desc">At 6,000 ft above sea level, far from city light pollution, the Munnar sky transforms every clear night into a living astronomy lesson. We set up a telescope on the terrace, identify constellations, and share the stories behind the stars over warm cardamom tea.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">2 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Telescope + Hot Tea</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Best Season</span><span class="act-meta-val">Oct – Mar</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=800&q=80" alt="Waterfall" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Nature</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Waterfall Trail — Attukad &amp; Lakkam</h3>
+          <p class="act-item-desc">Follow forest trails to two of Munnar's most spectacular cascades — Attukad and Lakkam. The paths wind through dense shola jungle, cardamom plantations and viewpoints that reward every step with jaw-dropping vistas.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">Half Day</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Distance</span><span class="act-meta-val">~6 km</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Best Season</span><span class="act-meta-val">Jun – Sep</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CULTURE & FOOD PANEL -->
+  <div class="act-panel" id="act-culture">
+    <div class="act-list">
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-9.jpg" alt="Kerala Cooking" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Culture</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Kerala Cooking Masterclass</h3>
+          <p class="act-item-desc">Join our host family in the kitchen and learn to cook authentic Kerala meals from scratch — appam with stew, fish curry, puttu with kadala, and homemade banana chips. We use spices grown right here in Munnar. The class ends with a full sit-down meal together.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">3 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">All Ingredients + Meal</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Group Size</span><span class="act-meta-val">2 – 8 people</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item reverse">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-10.jpg" alt="Spice Tour" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Culture</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Spice Garden Tour &amp; Farm-to-Table Lunch</h3>
+          <p class="act-item-desc">Wander through a working spice garden — cardamom, pepper, cinnamon, nutmeg — with a guide who explains each plant's history and medicinal uses. Followed by a farm-fresh lunch cooked with everything you just picked, served on a banana leaf in traditional Kerala style.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">4 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Tour + Lunch</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Availability</span><span class="act-meta-val">Daily at 10 AM</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SIGHTSEEING PANEL -->
+  <div class="act-panel" id="act-sightseeing">
+    <div class="act-list">
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-11.jpg" alt="Eravikulam" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Sightseeing</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Eravikulam National Park</h3>
+          <p class="act-item-desc">Home to the endangered Nilgiri Tahr and dramatic Rajamala peaks, Eravikulam is one of India's finest national parks. Our guide arranges your permits and takes you to the best vantage points to spot wildlife among the rolling montane grasslands.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">Half Day</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Permits + Guide + Transfer</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Open</span><span class="act-meta-val">Oct – Apr</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item reverse">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-12.jpg" alt="Mattupetty Dam" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Sightseeing</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Mattupetty Dam &amp; Indo-Swiss Farm</h3>
+          <p class="act-item-desc">Visit the stunning Mattupetty reservoir with its emerald waters and forested shoreline, followed by the famous Indo-Swiss Livestock Project — one of the most scenic dairy farms in India. Optional boating on the lake can be arranged.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">3 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Includes</span><span class="act-meta-val">Guide + Transfer</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Availability</span><span class="act-meta-val">All Year</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+      <div class="act-item">
+        <div class="act-item-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-13.jpg" alt="Top Station" class="act-item-img">
+        </div>
+        <div class="act-item-body">
+          <div class="act-tag">Sightseeing</div>
+          <div class="act-difficulty easy">⬤ Easy</div>
+          <h3 class="act-item-title">Top Station &amp; Rajamala Viewpoints</h3>
+          <p class="act-item-desc">Top Station, at 1,700 m, offers the most breathtaking panoramic views of the Western Ghats — the valley drops away dramatically below you and on clear days you can see all the way into Tamil Nadu. Best visited at sunrise or just before sunset.</p>
+          <div class="act-meta">
+            <div class="act-meta-item"><span class="act-meta-label">Duration</span><span class="act-meta-val">2–3 hrs</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Distance from Homestay</span><span class="act-meta-val">32 km</span></div>
+            <div class="act-meta-item"><span class="act-meta-label">Availability</span><span class="act-meta-val">All Year</span></div>
+          </div>
+          <a class="act-cta" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book This Activity →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="act-cta-banner">
+    <h3>Ready to Plan Your <em style="font-style:italic;color:var(--gold-light);">Perfect Day?</em></h3>
+    <p>Talk to us and we'll craft a personalised itinerary — just for you.</p>
+    <div class="act-cta-banner-btns">
+      <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" class="btn-primary" style="background:var(--gold);color:var(--dark);padding:0.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;display:inline-block;font-weight:600;transition:background 0.3s;">WhatsApp Us ✦</a>
+      <button class="btn-outline" onclick="showSection('contact')" style="padding:0.9rem 2.2rem;font-size:0.72rem;letter-spacing:2.5px;">Request a Quote</button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- PLACES TO VISIT -->
+<section id="places"><span class="sec-anchor" id="anchor-places"></span>
+
+  <!-- HERO -->
+  <div class="places-hero">
+    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-14.jpg" alt="Places to Visit in Munnar">
+    <div class="places-hero-overlay"></div>
+    <div class="places-hero-text">
+      <p>✦ Munnar Galaxy Homestay</p>
+      <h1>Places to <em>Visit</em></h1>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="act-back" onclick="showSection('things-to-do')">← Back to Things To Do</span>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="places-strip">
+    <div class="places-strip-item">
+      <div class="places-strip-icon">📍</div>
+      <div class="places-strip-val">20+</div>
+      <div class="places-strip-label">Attractions Nearby</div>
+    </div>
+    <div class="places-strip-item">
+      <div class="places-strip-icon">🚗</div>
+      <div class="places-strip-val">5 km</div>
+      <div class="places-strip-label">Closest Spot</div>
+    </div>
+    <div class="places-strip-item">
+      <div class="places-strip-icon">🦌</div>
+      <div class="places-strip-val">3</div>
+      <div class="places-strip-label">Wildlife Reserves</div>
+    </div>
+    <div class="places-strip-item">
+      <div class="places-strip-icon">🌊</div>
+      <div class="places-strip-val">8+</div>
+      <div class="places-strip-label">Waterfalls</div>
+    </div>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="places-filters">
+    <button class="places-filter-btn active" onclick="switchPlaceTab(this,'all')">🗺️ All Places</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'nature')">🌿 Nature & Lakes</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'wildlife')">🦋 Wildlife</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'viewpoints')">🏔️ Viewpoints</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'waterfalls')">💧 Waterfalls</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'culture')">🏛️ Culture</button>
+    <button class="places-filter-btn" onclick="switchPlaceTab(this,'jeepsafari')">🚙 Jeep Safari</button>
+  </div>
+
+  <!-- ALL PLACES PANEL -->
+  <div class="place-panel active" id="place-all">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+
+        <!-- FEATURED: Eravikulam -->
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-15.jpg" alt="Eravikulam National Park" class="place-card-img">
+            <span class="place-card-badge">Wildlife</span>
+            <span class="place-card-dist">15 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Eravikulam National Park</h3>
+            <p class="place-card-desc">A UNESCO World Heritage candidate, Eravikulam is home to the endangered Nilgiri Tahr and the dramatic Rajamala peaks. Rolling montane grasslands stretch endlessly under highland skies — one of Kerala's most breathtaking natural reserves. The park blooms spectacularly with Neelakurinji flowers once every 12 years.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Wildlife</span>
+              <span class="place-card-tag">Trekking</span>
+              <span class="place-card-tag">Photography</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Half Day &nbsp;|&nbsp; Open Oct–Apr</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mattupetty Dam -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-16.jpg" alt="Mattupetty Dam" class="place-card-img">
+            <span class="place-card-badge">Nature</span>
+            <span class="place-card-dist">13 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Mattupetty Dam & Lake</h3>
+            <p class="place-card-desc">A stunning reservoir set against forested hills. Boating on the emerald waters with misty peaks reflected below is an experience unlike any other in Munnar.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Lakes</span>
+              <span class="place-card-tag">Boating</span>
+              <span class="place-card-tag">Scenic</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 2–3 hrs &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Station -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-17.jpg" alt="Top Station" class="place-card-img">
+            <span class="place-card-badge">Viewpoint</span>
+            <span class="place-card-dist">32 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Top Station</h3>
+            <p class="place-card-desc">At 1,700 m, Top Station delivers the most dramatic panoramic views in Munnar — the valley plunges away dramatically, and on clear days you can see deep into Tamil Nadu.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Viewpoint</span>
+              <span class="place-card-tag">Sunrise</span>
+              <span class="place-card-tag">Photography</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attukad Waterfalls -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-18.jpg" alt="Attukad Waterfalls" class="place-card-img">
+            <span class="place-card-badge">Waterfall</span>
+            <span class="place-card-dist">8 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Attukad Waterfalls</h3>
+            <p class="place-card-desc">A spectacular multi-tiered cascade hidden in the shola forest. The trail to Attukad winds through tea gardens and jungle, making the journey as rewarding as the destination.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Waterfall</span>
+              <span class="place-card-tag">Trekking</span>
+              <span class="place-card-tag">Forest</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Half Day &nbsp;|&nbsp; Jun–Jan</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kundala Lake -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-19.jpg" alt="Kundala Lake" class="place-card-img">
+            <span class="place-card-badge">Lake</span>
+            <span class="place-card-dist">20 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Kundala Lake</h3>
+            <p class="place-card-desc">A tranquil artificial lake fringed by pine and eucalyptus forests. Pedal boating on its glassy waters, with the Anamudi range as a backdrop, is pure highland bliss.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Lake</span>
+              <span class="place-card-tag">Boating</span>
+              <span class="place-card-tag">Peaceful</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chinnar Wildlife -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-20.jpg" alt="Chinnar Wildlife Sanctuary" class="place-card-img">
+            <span class="place-card-badge">Wildlife</span>
+            <span class="place-card-dist">60 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Chinnar Wildlife Sanctuary</h3>
+            <p class="place-card-desc">A dry deciduous biosphere reserve that contrasts beautifully with Munnar's lush greenery. Home to grizzled giant squirrels, elephants, and rare star tortoises.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Wildlife</span>
+              <span class="place-card-tag">Safari</span>
+              <span class="place-card-tag">Birding</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Full Day &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lakkam Waterfalls -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-21.jpg" alt="Lakkam Waterfalls" class="place-card-img">
+            <span class="place-card-badge">Waterfall</span>
+            <span class="place-card-dist">22 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Lakkam Waterfalls</h3>
+            <p class="place-card-desc">Tucked inside a dense forest reserve, Lakkam is one of the most secluded and pristine waterfalls near Munnar. A refreshing escape from the highland heat.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Waterfall</span>
+              <span class="place-card-tag">Forest</span>
+              <span class="place-card-tag">Swim</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 3 hrs &nbsp;|&nbsp; Jun–Feb</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tea Museum -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-22.jpg" alt="Tea Museum" class="place-card-img">
+            <span class="place-card-badge">Culture</span>
+            <span class="place-card-dist">5 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Tata Tea Museum</h3>
+            <p class="place-card-desc">Discover the fascinating 150-year history of Munnar's tea industry — from the British colonial era to modern sustainable farming — through artefacts, machinery and a live processing demonstration.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Museum</span>
+              <span class="place-card-tag">History</span>
+              <span class="place-card-tag">Tea Tasting</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 1–2 hrs &nbsp;|&nbsp; Tue–Sun</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rajamala -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-23.jpg" alt="Rajamala" class="place-card-img">
+            <span class="place-card-badge">Viewpoint</span>
+            <span class="place-card-dist">16 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Rajamala Viewpoint</h3>
+            <p class="place-card-desc">Part of the Eravikulam National Park, Rajamala offers sweeping views of the Western Ghats ridgeline. Look out for the Nilgiri Tahr grazing fearlessly along the rocky slopes.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Viewpoint</span>
+              <span class="place-card-tag">Wildlife</span>
+              <span class="place-card-tag">Trekking</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; Oct–Apr</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NATURE PANEL -->
+  <div class="place-panel" id="place-nature">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-24.jpg" alt="Mattupetty Dam" class="place-card-img">
+            <span class="place-card-badge">Nature</span><span class="place-card-dist">13 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Mattupetty Dam & Lake</h3>
+            <p class="place-card-desc">A stunning reservoir set against forested hills. Boating on the emerald waters with misty peaks reflected below is a quintessential Munnar experience. The surrounding meadows are perfect for a quiet evening stroll.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Lakes</span><span class="place-card-tag">Boating</span><span class="place-card-tag">Scenic</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2–3 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-25.jpg" alt="Kundala Lake" class="place-card-img">
+            <span class="place-card-badge">Lake</span><span class="place-card-dist">20 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Kundala Lake</h3>
+            <p class="place-card-desc">Tranquil artificial lake fringed by pine and eucalyptus forests. Pedal boating with the Anamudi range as backdrop.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Lake</span><span class="place-card-tag">Boating</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-26.jpg" alt="Tea Gardens" class="place-card-img">
+            <span class="place-card-badge">Nature</span><span class="place-card-dist">2 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Munnar Tea Gardens</h3>
+            <p class="place-card-desc">Endless emerald rolling hills blanketed in tea — the iconic landscape of Munnar. Walk the estate paths at sunrise for an unforgettable experience.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Tea</span><span class="place-card-tag">Scenic Walk</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 1–2 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WILDLIFE PANEL -->
+  <div class="place-panel" id="place-wildlife">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-27.jpg" alt="Eravikulam" class="place-card-img">
+            <span class="place-card-badge">Wildlife</span><span class="place-card-dist">15 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Eravikulam National Park</h3>
+            <p class="place-card-desc">Home to the endangered Nilgiri Tahr and the Rajamala peaks. Rolling montane grasslands and the rare Neelakurinji bloom make this Kerala's most iconic wildlife reserve.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Wildlife</span><span class="place-card-tag">Trekking</span><span class="place-card-tag">Photography</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ Half Day &nbsp;|&nbsp; Oct–Apr</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-28.jpg" alt="Chinnar" class="place-card-img">
+            <span class="place-card-badge">Wildlife</span><span class="place-card-dist">60 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Chinnar Wildlife Sanctuary</h3>
+            <p class="place-card-desc">Dry deciduous biosphere reserve home to grizzled giant squirrels, elephants, and rare star tortoises. A striking contrast to Munnar's lush terrain.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Wildlife</span><span class="place-card-tag">Safari</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ Full Day &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-29.jpg" alt="Rajamala" class="place-card-img">
+            <span class="place-card-badge">Wildlife</span><span class="place-card-dist">16 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Rajamala Viewpoint</h3>
+            <p class="place-card-desc">Sweeping views of the Western Ghats ridgeline with the Nilgiri Tahr grazing fearlessly along rocky slopes.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Wildlife</span><span class="place-card-tag">Viewpoint</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; Oct–Apr</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+
+        <!-- Jeep Safari featured card in All Places -->
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=900&q=80" alt="Jeep Safari Munnar" class="place-card-img">
+            <span class="place-card-badge">Jeep Safari</span>
+            <span class="place-card-dist">Nearby</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Jeep Safari — Off-Road Adventure</h3>
+            <p class="place-card-desc">Explore Munnar's hidden gems on a thrilling 3-hour Jeep Safari through rugged forest trails and misty highlands. Visit Chunaimakal Waterfalls, Ponmudi Hanging Bridge, Ponmudi Dam, Eco Point, Nadukani Viewpoint, and the dramatic Chathurangappara — sights unreachable by regular vehicles.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Adventure</span>
+              <span class="place-card-tag">Off-Road</span>
+              <span class="place-card-tag">Waterfalls</span>
+              <span class="place-card-tag">Viewpoints</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ 3 hrs &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWPOINTS PANEL -->
+  <div class="place-panel" id="place-viewpoints">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-30.jpg" alt="Top Station" class="place-card-img">
+            <span class="place-card-badge">Viewpoint</span><span class="place-card-dist">32 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Top Station</h3>
+            <p class="place-card-desc">The highest point accessible by road in Munnar at 1,700 m. The valley drops dramatically below and on clear days you can see deep into Tamil Nadu — one of the most jaw-dropping vistas in all of Kerala.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Viewpoint</span><span class="place-card-tag">Sunrise</span><span class="place-card-tag">Photography</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Meesapulimala" class="place-card-img">
+            <span class="place-card-badge">Viewpoint</span><span class="place-card-dist">25 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Meesapulimala Summit</h3>
+            <p class="place-card-desc">The second highest peak in Kerala. A sunrise trek here delivers an ocean of clouds below and a golden horizon above.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Trek</span><span class="place-card-tag">Sunrise</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 5–6 hrs &nbsp;|&nbsp; Nov–Feb</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-31.jpg" alt="Rajamala" class="place-card-img">
+            <span class="place-card-badge">Viewpoint</span><span class="place-card-dist">16 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Rajamala Viewpoint</h3>
+            <p class="place-card-desc">Panoramic views of the Western Ghats with the Nilgiri Tahr roaming freely across the rocky outcrops.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Viewpoint</span><span class="place-card-tag">Wildlife</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; Oct–Apr</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATERFALLS PANEL -->
+  <div class="place-panel" id="place-waterfalls">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-32.jpg" alt="Attukad" class="place-card-img">
+            <span class="place-card-badge">Waterfall</span><span class="place-card-dist">8 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Attukad Waterfalls</h3>
+            <p class="place-card-desc">A spectacular multi-tiered cascade hidden in the shola forest. The trail winds through tea gardens and dense jungle — making the journey itself as rewarding as the destination. Best visited after the monsoon when the falls are at full force.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Waterfall</span><span class="place-card-tag">Trekking</span><span class="place-card-tag">Forest</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ Half Day &nbsp;|&nbsp; Jun–Jan</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-33.jpg" alt="Lakkam" class="place-card-img">
+            <span class="place-card-badge">Waterfall</span><span class="place-card-dist">22 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Lakkam Waterfalls</h3>
+            <p class="place-card-desc">One of the most secluded and pristine waterfalls near Munnar, tucked inside a dense forest reserve. A refreshing escape.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Waterfall</span><span class="place-card-tag">Forest</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 3 hrs &nbsp;|&nbsp; Jun–Feb</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Chinnakanal" class="place-card-img">
+            <span class="place-card-badge">Waterfall</span><span class="place-card-dist">18 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Chinnakanal Waterfalls</h3>
+            <p class="place-card-desc">Also known as Power House Falls, Chinnakanal is a powerful cascade that thunders through rocky gorges surrounded by cardamom plantations.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Waterfall</span><span class="place-card-tag">Scenic</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; Jun–Jan</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CULTURE PANEL -->
+  <div class="place-panel" id="place-culture">
+    <div class="places-grid-wrap">
+      <div class="places-grid">
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-34.jpg" alt="Tea Museum" class="place-card-img">
+            <span class="place-card-badge">Museum</span><span class="place-card-dist">5 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Tata Tea Museum</h3>
+            <p class="place-card-desc">Explore 150 years of Munnar's tea heritage through colonial-era artefacts, original machinery, and a live processing demonstration. The tour ends with a guided tasting of Munnar's finest single-estate teas.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Museum</span><span class="place-card-tag">History</span><span class="place-card-tag">Tea Tasting</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 1–2 hrs &nbsp;|&nbsp; Tue–Sun</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-35.jpg" alt="Spice Garden" class="place-card-img">
+            <span class="place-card-badge">Culture</span><span class="place-card-dist">10 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Munnar Spice Gardens</h3>
+            <p class="place-card-desc">Guided tours of working spice plantations growing cardamom, pepper, cinnamon and nutmeg — with tastings and the chance to buy fresh spices direct from the farm.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Spices</span><span class="place-card-tag">Farm Tour</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 2 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-36.jpg" alt="Indo-Swiss Farm" class="place-card-img">
+            <span class="place-card-badge">Culture</span><span class="place-card-dist">14 km</span>
+          </div>
+          <div class="place-card-body">
+            <h3 class="place-card-title">Indo-Swiss Livestock Project</h3>
+            <p class="place-card-desc">One of India's most scenic dairy farms, set against the Mattupetty hills. Learn about the unique Swiss-Kerala collaboration that shaped highland agriculture in Munnar.</p>
+            <div class="place-card-tags"><span class="place-card-tag">Farm</span><span class="place-card-tag">Heritage</span></div>
+            <div class="place-card-footer"><span class="place-card-time">⏱ 1–2 hrs &nbsp;|&nbsp; All Year</span><a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Arrange Visit →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JEEP SAFARI PANEL -->
+  <div class="place-panel" id="place-jeepsafari">
+
+    <!-- Jeep Safari Hero Banner -->
+    <div style="position:relative;height:340px;overflow:hidden;margin-bottom:0;">
+      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1800&q=85" alt="Jeep Safari Munnar" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,26,15,0.95) 0%,rgba(15,26,15,0.3) 60%,transparent 100%);"></div>
+      <div style="position:absolute;bottom:2.5rem;left:3rem;z-index:2;">
+        <p style="font-size:0.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;">✦ Off-Road Adventure</p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--white);line-height:1.1;">Jeep Safari <em style="font-style:italic;color:var(--gold-light);">Expedition</em></h2>
+        <p style="font-size:0.82rem;color:var(--mist);margin-top:0.7rem;letter-spacing:1px;">3 Hours &nbsp;·&nbsp; Off-Road &nbsp;·&nbsp; All Year &nbsp;·&nbsp; 6 Exclusive Stops</p>
+      </div>
+    </div>
+
+    <!-- Intro strip -->
+    <div style="background:var(--forest);border-top:1px solid rgba(201,168,76,0.2);border-bottom:1px solid rgba(201,168,76,0.2);padding:2.5rem 3rem;max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;">
+        <p style="font-size:0.95rem;color:rgba(245,240,232,0.75);line-height:1.9;font-weight:300;">
+          Venture deep into Munnar's wild interior on our signature 3-hour Jeep Safari. Explore mist-shrouded forest tracks, cascading waterfalls, swinging suspension bridges, and dramatic rocky outcrops — places no regular vehicle can reach. Our experienced local drivers ensure a safe, exhilarating adventure through some of the most spectacular scenery in the Western Ghats.
+        </p>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:300;">3</div>
+          <div style="font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--mist);">Hours</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:300;">6</div>
+          <div style="font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--mist);">Stops</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:300;">4×4</div>
+          <div style="font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--mist);">Jeep</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safari Stops Grid -->
+    <div class="places-grid-wrap">
+      <div style="max-width:1200px;margin:0 auto;padding:0 2rem 1rem;">
+        <p class="section-eyebrow" style="text-align:center;padding-top:3rem;">Safari Itinerary — 6 Stops</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:300;color:var(--white);text-align:center;margin-bottom:0.8rem;">The Route Through <em style="font-style:italic;color:var(--mist);">Hidden Munnar</em></h3>
+        <div class="section-divider"></div>
+      </div>
+      <div class="places-grid" style="padding-top:2rem;">
+
+        <!-- Stop 1: Chunaimakal Waterfalls -->
+        <div class="place-card featured">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-37.jpg" alt="Chunaimakal Waterfalls" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 1</span>
+            <span class="place-card-dist">Waterfall</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 1</div>
+            <h3 class="place-card-title">Chunaimakal Waterfalls</h3>
+            <p class="place-card-desc">A spectacular hidden waterfall tucked deep in the forest, accessible only by jeep along narrow jungle tracks. The falls cascade over ancient moss-covered rocks into a crystal-clear pool below — one of Munnar's best-kept secrets. The jungle approach is itself an adventure as the jeep navigates roots, streams and dense canopy.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Waterfall</span>
+              <span class="place-card-tag">Forest</span>
+              <span class="place-card-tag">Hidden Gem</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; Jun–Feb</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 2: Ponmudi Hanging Bridge -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-38.jpg" alt="Ponmudi Hanging Bridge" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 2</span>
+            <span class="place-card-dist">Bridge</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 2</div>
+            <h3 class="place-card-title">Ponmudi Hanging Bridge</h3>
+            <p class="place-card-desc">A thrilling suspension bridge swaying high above a forest gorge, offering heart-pounding views of the river valley below. Walking across this historic hanging bridge is a memory that stays with you — swaying gently as the wind rushes through the trees beneath.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Adventure</span>
+              <span class="place-card-tag">Bridge</span>
+              <span class="place-card-tag">Scenic</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 3: Ponmudi Dam -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-39.jpg" alt="Ponmudi Dam" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 3</span>
+            <span class="place-card-dist">Dam</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 3</div>
+            <h3 class="place-card-title">Ponmudi Dam</h3>
+            <p class="place-card-desc">A serene highland reservoir surrounded by dense forest and tea estate ridgelines. The dam's calm waters mirror the surrounding hills — a tranquil stop on the safari route where you can breathe the clean mountain air and appreciate the sheer scale of Kerala's highland landscape.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Dam</span>
+              <span class="place-card-tag">Reservoir</span>
+              <span class="place-card-tag">Scenic</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 4: Eco Point -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-40.jpg" alt="Eco Point Munnar" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 4</span>
+            <span class="place-card-dist">Eco Zone</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 4</div>
+            <h3 class="place-card-title">Eco Point</h3>
+            <p class="place-card-desc">A pristine eco-conservation zone where the hills open into sweeping meadows and the air turns refreshingly cool. Famous for its natural echo — shout into the valley and hear your voice bounce back across the hills. A peaceful spot perfect for photography and quiet reflection in nature.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Eco Zone</span>
+              <span class="place-card-tag">Nature</span>
+              <span class="place-card-tag">Photography</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 5: Nadukani View Point -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-41.jpg" alt="Nadukani View Point" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 5</span>
+            <span class="place-card-dist">Viewpoint</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 5</div>
+            <h3 class="place-card-title">Nadukani View Point</h3>
+            <p class="place-card-desc">A dramatic highland viewpoint reachable only on the jeep trail, perched high above the surrounding valleys. On clear days the panorama stretches across layers of misty ridgelines deep into the Western Ghats. Sunrise and late-afternoon visits deliver extraordinary golden light across the entire landscape.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Viewpoint</span>
+              <span class="place-card-tag">Panoramic</span>
+              <span class="place-card-tag">Sunrise</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop 6: Chathurangappara -->
+        <div class="place-card">
+          <div class="place-card-img-wrap">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-42.jpg" alt="Chathurangappara" class="place-card-img">
+            <span class="place-card-badge" style="background:var(--gold);color:var(--dark);">Stop 6</span>
+            <span class="place-card-dist">Rocky Peak</span>
+          </div>
+          <div class="place-card-body">
+            <div class="act-tag">Jeep Safari — Stop 6</div>
+            <h3 class="place-card-title">Chathurangappara</h3>
+            <p class="place-card-desc">The dramatic finale of the jeep safari — a towering rocky outcrop rising steeply from the forest floor. Chathurangappara (meaning "four-sided rock") offers a commanding 360° view of the Munnar highlands, tea estates, and distant peaks. The short climb to the summit is richly rewarded with one of the finest vistas in the entire region.</p>
+            <div class="place-card-tags">
+              <span class="place-card-tag">Rocky Peak</span>
+              <span class="place-card-tag">360° View</span>
+              <span class="place-card-tag">Adventure</span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-card-time">⏱ Jeep Access Only &nbsp;|&nbsp; All Year</span>
+              <a class="place-card-link" href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank">Book Safari →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Safari Booking CTA -->
+    <div style="background:var(--forest);border-top:1px solid rgba(201,168,76,0.2);border-bottom:1px solid rgba(201,168,76,0.2);padding:3rem 2rem;text-align:center;margin-top:1rem;">
+      <p class="section-eyebrow">Ready for the Ride?</p>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--white);margin-bottom:0.8rem;">Book Your <em style="font-style:italic;color:var(--gold-light);">Jeep Safari</em> Today</h3>
+      <p style="font-size:0.85rem;color:var(--mist);margin-bottom:2rem;">3 hours · 6 stops · All-inclusive jungle adventure. Contact us to check availability and pricing.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" style="background:var(--gold);color:var(--dark);padding:0.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;display:inline-block;font-weight:600;">WhatsApp Us ✦</a>
+        <button class="btn-outline" onclick="showSection('contact')" style="padding:0.9rem 2.2rem;font-size:0.72rem;letter-spacing:2.5px;">Get a Quote</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAP -->
+  <div class="places-map-section">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d62988.82!2d77.059!3d10.089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1609459200000!5m2!1sen!2sin"
+      allowfullscreen loading="lazy" title="Munnar Attractions Map">
+    </iframe>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="places-cta-banner">
+    <h3>Let Us Plan Your <em style="font-style:italic;color:var(--gold-light);">Perfect Itinerary</em></h3>
+    <p>Tell us your interests and we'll craft a day-by-day Munnar plan tailored just for you.</p>
+    <div class="places-cta-btns">
+      <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" style="background:var(--gold);color:var(--dark);padding:0.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;display:inline-block;font-weight:600;transition:background 0.3s;">WhatsApp Us ✦</a>
+      <button class="btn-outline" onclick="showSection('contact')" style="padding:0.9rem 2.2rem;font-size:0.72rem;letter-spacing:2.5px;">Request a Quote</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- BLOG -->
+<section id="blog"><span class="sec-anchor" id="anchor-blog"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Stories from the Hills</p>
+      <h2 class="section-title">Our <em>Travel Journal</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card featured">
+        <div class="blog-img-wrap">
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/image-43.jpg" alt="Blog Featured" class="blog-img">
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">✦ Featured Story</p>
+          <h3 class="blog-title">The Magic of Munnar in Monsoon: Why the Rains Make Everything More Beautiful</h3>
+          <p class="blog-excerpt">Most travellers visit Munnar in winter, but the monsoon season transforms this highland paradise into something out of a painting. Waterfalls appear where dry rock once stood, the tea gardens turn electric green, and the mist settles so thick it feels like you're living inside a cloud...</p>
+          <div class="blog-meta">
+            <span class="blog-date">March 2025</span>
+            <a class="blog-read" href="#">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1609766857478-6bc7d78bb4e7?w=600&q=80" alt="Tea Blog" class="blog-img">
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">✦ Food & Culture</p>
+          <h3 class="blog-title">A Complete Guide to Munnar's Tea Culture</h3>
+          <p class="blog-excerpt">From British colonial estates to modern artisan producers — the story of Munnar's tea is a story of Kerala itself.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Feb 2025</span>
+            <a class="blog-read" href="#">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Trek Blog" class="blog-img">
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">✦ Adventure</p>
+          <h3 class="blog-title">Top 7 Treks Around Munnar for Every Skill Level</h3>
+          <p class="blog-excerpt">Whether you're a seasoned hiker or a first-time trekker, Munnar's trails have something extraordinary waiting for you.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Jan 2025</span>
+            <a class="blog-read" href="#">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img-wrap">
+          <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80" alt="Stars Blog" class="blog-img">
+        </div>
+        <div class="blog-body">
+          <p class="blog-cat">✦ Nature</p>
+          <h3 class="blog-title">Stargazing in Munnar: The Highland Sky is a Universe</h3>
+          <p class="blog-excerpt">Far from city light pollution, Munnar's night sky offers an unforgettable window into the cosmos. Here's how to make the most of it.</p>
+          <div class="blog-meta">
+            <span class="blog-date">Dec 2024</span>
+            <a class="blog-read" href="#">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery"><span class="sec-anchor" id="anchor-gallery"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Visual Diary</p>
+      <h2 class="section-title">Through the <em>Lens</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-page-layout">
+    <!-- LEFT: GALLERY MAIN -->
+    <div class="gallery-main">
+    <!-- FOLDER TABS -->
+    <div class="gallery-folder-tabs">
+      <button class="folder-tab active" onclick="switchFolder(this,'photos')"><span class="folder-icon">🖼️</span> Photos</button>
+      <button class="folder-tab" onclick="switchFolder(this,'videos')"><span class="folder-icon">🎬</span> Videos</button>
+    </div>
+    <!-- PHOTOS -->
+    <div id="folder-photos" class="gallery-folder-content active">
+    <div class="gallery-filters">
+      <button class="filter-btn active" onclick="filterGallery(this,'all')">All</button>
+      <button class="filter-btn" onclick="filterGallery(this,'landscape')">Landscape</button>
+      <button class="filter-btn" onclick="filterGallery(this,'rooms')">Rooms</button>
+      <button class="filter-btn" onclick="filterGallery(this,'food')">Food & Culture</button>
+      <button class="filter-btn" onclick="filterGallery(this,'activities')">Activities</button>
+    </div>
+    <div class="gallery-masonry" id="galleryGrid">
+      <div class="gallery-item" data-cat="landscape" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Misty Mountains">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="rooms" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Room">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="activities" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1609766857478-6bc7d78bb4e7?w=600&q=80" alt="Tea">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="landscape" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Valley">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80" alt="Kerala Food">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="activities" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Trekking">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="rooms" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Loft">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="landscape" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80" alt="Stars">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+      <div class="gallery-item" data-cat="food" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?w=600&q=80" alt="Breakfast">
+        <div class="gallery-item-overlay"><span class="gallery-zoom">+</span></div>
+      </div>
+    </div><!-- /gallery-masonry -->
+    </div><!-- /folder-photos -->
+
+    <!-- VIDEOS FOLDER -->
+    <div id="folder-videos" class="gallery-folder-content">
+      <p class="video-folder-label">✦ Munnar in Motion</p>
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Tea Garden Tour">
+            <div class="video-play-btn">▶</div>
+            <div class="video-duration">3:24</div>
+          </div>
+          <div class="video-info">
+            <h4 class="video-title">Morning in the Tea Gardens</h4>
+            <p class="video-desc">A sunrise walk through our estate — misty hills, fresh dew, and the first tea harvest of the day.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80" alt="Valley View">
+            <div class="video-play-btn">▶</div>
+            <div class="video-duration">2:11</div>
+          </div>
+          <div class="video-info">
+            <h4 class="video-title">Eravikulam Valley Drone Tour</h4>
+            <p class="video-desc">An aerial journey over the sweeping valleys, waterfalls, and shola forests surrounding Munnar.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80" alt="Stargazing">
+            <div class="video-play-btn">▶</div>
+            <div class="video-duration">4:50</div>
+          </div>
+          <div class="video-info">
+            <h4 class="video-title">Stargazing Night Timelapse</h4>
+            <p class="video-desc">Watch the Milky Way arc across the Munnar sky — a timelapse captured at 6,000 ft above sea level.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80" alt="Kerala Cooking">
+            <div class="video-play-btn">▶</div>
+            <div class="video-duration">5:38</div>
+          </div>
+          <div class="video-info">
+            <h4 class="video-title">Kerala Cooking with Our Host Family</h4>
+            <p class="video-desc">Join us in our kitchen for an authentic Kerala cooking experience — appam, fish curry, and homemade pickle.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /folder-videos -->
+    </div><!-- /gallery-main -->
+
+    <!-- RIGHT: CONTACT SIDEBAR -->
+    <aside class="gallery-contact-sidebar">
+      <div class="sidebar-header">
+        <p class="section-eyebrow" style="text-align:left; margin-bottom:0.6rem;">Quick Enquiry</p>
+        <h3 class="sidebar-title">Plan Your <em>Stay</em></h3>
+        <div class="section-divider" style="margin:1rem 0 1.5rem 0;"></div>
+      </div>
+      <form class="sidebar-form" id="sidebarContactForm" onsubmit="submitSidebarForm(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="from_email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Check-in Date</label>
+          <input type="date" name="checkin">
+        </div>
+        <div class="form-group">
+          <label>Check-out Date</label>
+          <input type="date" name="checkout">
+        </div>
+        <div class="form-group">
+          <label>Room Preference</label>
+          <select>
+            <option value="">Any Room</option>
+            <option>Tea Mist Suite – ₹4,500/night</option>
+            <option>Forest Nest – ₹3,200/night</option>
+            <option>Galaxy Loft – ₹6,800/night</option>
+            <option>Misty Valley Room – ₹3,800/night</option>
+            <option>Cardamom Cottage – ₹5,500/night</option>
+            <option>Highland Family Suite – ₹7,500/night</option>
+            <option>Sunrise Retreat – ₹4,200/night</option>
+            <option>Waterfall Wing – ₹2,800/night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="Any special requests?" style="min-height:90px; resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; text-align:center;">Send Enquiry ✦</button>
+      </form>
+      <a href="https://wa.me/message/6CYBPYXT4UOHI1" target="_blank" rel="noopener noreferrer" class="sidebar-whatsapp">
+        <span style="font-size:1.2rem;">💬</span>
+        <span>Chat on WhatsApp</span>
+      </a>
+      <div class="sidebar-contact-info">
+        <div class="sidebar-info-item"><span>📞</span><span>+91 73062 60197</span></div>
+        <div class="sidebar-info-item"><span>✉️</span><span>info@munnargalaxy.com</span></div>
+        <div class="sidebar-info-item"><span>📍</span><span>Near Sengulam Dam, Muthuvankudi, Anachal, Munnar – 685565</span></div>
+        <div class="sidebar-info-item"><span>🌐</span><a href="https://munnargalaxy.com" target="_blank" rel="noopener noreferrer" style="color:var(--mist);text-decoration:none;">munnargalaxy.com</a></div>
+      </div>
+    </aside>
+    </div><!-- /gallery-page-layout -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact"><span class="sec-anchor" id="anchor-contact"></span>
+  <div class="section-wrap">
+    <div class="section-header">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Plan Your <em>Highland Escape</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We'd Love to Host You</h3>
+        <p>Whether you're planning a romantic escape, a family holiday, or a solo adventure into the hills — our team is here to help you craft the perfect Munnar experience.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div class="contact-detail">
+              <label>Address</label>
+              <span>Near Sengulam Dam, Muthuvankudi,<br>Anachal, Munnar – 685565</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div class="contact-detail">
+              <label>Phone</label>
+              <span>+91 73062 60197</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <div class="contact-detail">
+              <label>Email</label>
+              <span>info@munnargalaxy.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <div class="contact-detail">
+              <label>Website</label>
+              <span><a href="https://munnargalaxy.com" target="_blank" rel="noopener noreferrer" style="color:var(--mist);text-decoration:none;">munnargalaxy.com</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div class="contact-detail">
+              <label>Check-in / Check-out</label>
+              <span>Check-in: 2:00 PM &nbsp;|&nbsp; Check-out: 11:00 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="mainContactForm" onsubmit="submitMainForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="from_email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" name="checkin">
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" name="checkout">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select name="room">
+              <option value="">Select a room</option>
+              <option>101 - Tea Mist Suite – ₹4,500/night</option>
+              <option>102 - Forest Nest – ₹3,200/night</option>
+              <option>103 - Galaxy Loft – ₹6,800/night</option>
+              <option>104 - Misty Valley Room – ₹3,800/night</option>
+              <option>201 - Cardamom Cottage – ₹5,500/night</option>
+              <option>202 - Highland Family Suite – ₹7,500/night</option>
+              <option>203 - Sunrise Retreat – ₹4,200/night</option>
+              <option>204 - Waterfall Wing – ₹2,800/night</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <select name="guests">
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea name="message" placeholder="Any dietary requirements, special occasions, or questions..."></textarea>
+        </div>
+        <button type="submit" id="mainSubmitBtn" class="btn-primary" style="align-self:flex-start; margin-top:0.5rem;">Send Enquiry ✦</button>
+      </form>
+    </div>
+
+    <!-- MAP PLACEHOLDER -->
+    <div class="map-section" style="margin-top:4rem;">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31494.44783523541!2d77.04!3d10.09!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0799a5b2e2b4d5%3A0x3e1e3b3b3b3b3b3b!2sMunnar%2C%20Kerala!5e0!3m2!1sen!2sin!4v1609459200000!5m2!1sen!2sin"
+        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" title="Munnar Map">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="star">✦ ✦ ✦</span>
+        <span class="name">Munnar Galaxy Homestay</span>
+        <p>A highland sanctuary where the hills meet the stars. Your Munnar home, always.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="showSection('home')">Home</a></li>
+          <li><a onclick="showSection('about')">About Us</a></li>
+          <li><a onclick="showSection('accommodation')">Accommodation</a></li>
+          <li><a onclick="showSection('things-to-do')">Things To Do</a></li>
+          <li><a onclick="showSection('activity')">Activities</a></li>
+          <li><a onclick="showSection('places')">Places To Visit</a></li>
+          <li><a onclick="showSection('gallery')">Gallery</a></li>
+          <li><a onclick="showSection('blog')">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span>+91 73062 60197</span></li>
+          <li><span>info@munnargalaxy.com</span></li>
+          <li><span>Near Sengulam Dam, Muthuvankudi,</span></li>
+          <li><span>Anachal, Munnar – 685565</span></li>
+          <li><a href="https://munnargalaxy.com" target="_blank" rel="noopener noreferrer">🌐 munnargalaxy.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#" onclick="openBookingPolicy(); return false;">Booking Policy</a></li>
+          <li><a href="#" onclick="openCancellationPolicy(); return false;">Cancellation Policy</a></li>
+          <li><a href="#" onclick="openPrivacyPolicy(); return false;">Privacy Policy</a></li>
+          <li><a href="#" onclick="openTerms(); return false;">Terms of Service</a></li>
+          <li><a onclick="showSection('contact')">Request a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Munnar Galaxy Homestay. All rights reserved. Made with ♥ in Kerala.</p>
+      <div class="social-links">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="#" title="WhatsApp">W</a>
+        <a href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TERMS OF SERVICE MODAL -->
+<div class="cancel-modal-overlay" id="termsModal" onclick="if(event.target===this)closeTerms()">
+  <div class="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="tosModalTitle">
+    <div class="policy-modal-header">
+      <p class="policy-modal-eyebrow">Munnar Galaxy Homestay &nbsp;·&nbsp; Effective Date: 15.09.2026</p>
+      <h2 class="policy-modal-title" id="tosModalTitle">Terms of Service</h2>
+      <button class="policy-modal-close" onclick="closeTerms()" aria-label="Close">✕</button>
+    </div>
+    <div class="policy-modal-body">
+
+      <p style="font-size:0.9rem;color:rgba(245,240,232,0.65);line-height:1.85;font-weight:300;margin-bottom:2rem;">Welcome to Munnar Galaxy Homestay. By making a reservation or staying at our property, you agree to the following Terms of Service. Please read them carefully.</p>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">1. Booking & Reservations</h3>
+        <ul class="policy-list">
+          <li>All bookings are subject to availability and confirmation.</li>
+          <li>Guests must provide accurate personal and contact details at the time of booking.</li>
+          <li>A valid government-issued ID is required at check-in for all guests.</li>
+          <li>The primary guest must be at least 18 years of age.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">2. Check-In & Check-Out</h3>
+        <ul class="policy-list">
+          <li><strong style="color:var(--gold)">Check-in Time:</strong> 1:00 PM</li>
+          <li><strong style="color:var(--gold)">Check-out Time:</strong> 11:00 AM</li>
+          <li>Early check-in or late check-out is subject to availability and may incur additional charges.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">3. Payment Terms</h3>
+        <ul class="policy-list">
+          <li>Full or partial payment may be required to confirm the booking.</li>
+          <li>Accepted payment methods: Cash, UPI, Bank Transfer, or Online Payment (as applicable).</li>
+          <li>Any outstanding balance must be settled at check-in.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">4. Cancellation & Refund Policy</h3>
+        <ul class="policy-list">
+          <li>Cancellations must be made in accordance with our Cancellation Policy.</li>
+          <li>Refund eligibility depends on the timing of cancellation and booking conditions.</li>
+          <li>No-shows may be charged the full booking amount.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">5. Guest Responsibilities</h3>
+        <p>Guests agree to:</p>
+        <ul class="policy-list">
+          <li>Maintain cleanliness and hygiene within the property.</li>
+          <li>Respect other guests, neighbors, and property staff.</li>
+          <li>Use property amenities responsibly.</li>
+          <li>Avoid causing damage to property or belongings.</li>
+        </ul>
+        <div class="policy-highlight">Any damage caused will be charged to the guest.</div>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">6. Prohibited Activities</h3>
+        <p>The following are strictly prohibited:</p>
+        <ul class="policy-list">
+          <li>Illegal activities or use of banned substances.</li>
+          <li>Smoking in non-designated areas (if applicable).</li>
+          <li>Loud music or parties that disturb others.</li>
+          <li>Bringing unregistered guests without permission.</li>
+        </ul>
+        <div class="policy-highlight">Violation of these rules may result in immediate termination of stay without refund.</div>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">7. Safety & Security</h3>
+        <ul class="policy-list">
+          <li>Guests are responsible for safeguarding their personal belongings.</li>
+          <li>The homestay is not liable for loss, theft, or damage to personal items.</li>
+          <li>Guests must follow all safety instructions and guidelines provided.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">8. Liability Disclaimer</h3>
+        <p>Munnar Galaxy Homestay shall not be held responsible for:</p>
+        <ul class="policy-list">
+          <li>Injuries, accidents, or illness occurring during the stay.</li>
+          <li>Loss or damage caused by natural events, weather, or unforeseen circumstances.</li>
+        </ul>
+        <div class="policy-highlight">Guests stay at their own risk.</div>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">9. Force Majeure</h3>
+        <p>We are not liable for failure to perform obligations due to events beyond our control, including but not limited to:</p>
+        <ul class="policy-list">
+          <li>Natural disasters</li>
+          <li>Government restrictions</li>
+          <li>Strikes or emergencies</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">10. Privacy</h3>
+        <p>Guest information is handled in accordance with our Privacy Policy and is used only for booking and service purposes.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">11. Changes to Terms</h3>
+        <p>We reserve the right to modify these Terms of Service at any time. Updated terms will be posted and effective immediately.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">12. Governing Law</h3>
+        <p>These terms shall be governed by and interpreted in accordance with the laws of India. Any disputes shall be subject to the jurisdiction of courts in Kerala.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">13. Contact Information</h3>
+        <div class="policy-highlight">
+          Munnar Galaxy Homestay<br>
+          Near Sengulam Dam, Muthuvankudi, Anachal, Munnar – 685565<br>
+          📞 +91-7306260197 &nbsp;|&nbsp; 📧 info@munnargalaxy.com
+        </div>
+      </div>
+
+    </div>
+    <div class="policy-modal-footer">
+      <p>Effective Date: 15.09.2026 &nbsp;·&nbsp; Munnar Galaxy Homestay</p>
+      <button class="btn-sm" onclick="closeTerms()">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY MODAL -->
+<div class="cancel-modal-overlay" id="privacyPolicyModal" onclick="if(event.target===this)closePrivacyPolicy()">
+  <div class="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="ppModalTitle">
+    <div class="policy-modal-header">
+      <p class="policy-modal-eyebrow">Munnar Galaxy Homestay &nbsp;·&nbsp; Effective Date: 15.09.2026</p>
+      <h2 class="policy-modal-title" id="ppModalTitle">Privacy Policy</h2>
+      <button class="policy-modal-close" onclick="closePrivacyPolicy()" aria-label="Close">✕</button>
+    </div>
+    <div class="policy-modal-body">
+
+      <p style="font-size:0.9rem;color:rgba(245,240,232,0.65);line-height:1.85;font-weight:300;margin-bottom:2rem;">At Munnar Galaxy Homestay, we are committed to protecting the privacy and personal information of our guests. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit, book, or stay with us.</p>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">1. Information We Collect</h3>
+        <p style="font-size:0.82rem;color:var(--gold);letter-spacing:1px;margin-bottom:0.5rem;">a. Personal Identification Information</p>
+        <ul class="policy-list">
+          <li>Full name</li>
+          <li>Phone number</li>
+          <li>Email address</li>
+          <li>Postal address</li>
+          <li>Government-issued ID (as required by local laws)</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--gold);letter-spacing:1px;margin:1rem 0 0.5rem;">b. Booking Information</p>
+        <ul class="policy-list">
+          <li>Reservation details</li>
+          <li>Check-in and check-out dates</li>
+          <li>Number of guests</li>
+          <li>Special requests or preferences</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--gold);letter-spacing:1px;margin:1rem 0 0.5rem;">c. Payment Information</p>
+        <ul class="policy-list">
+          <li>Payment method details (processed securely via third-party providers)</li>
+        </ul>
+        <p style="font-size:0.82rem;color:var(--gold);letter-spacing:1px;margin:1rem 0 0.5rem;">d. Technical Information</p>
+        <ul class="policy-list">
+          <li>IP address</li>
+          <li>Browser type</li>
+          <li>Device information (if booking through our website)</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">2. How We Use Your Information</h3>
+        <ul class="policy-list">
+          <li>To process and manage your bookings</li>
+          <li>To communicate booking confirmations, updates, and support</li>
+          <li>To comply with legal and regulatory requirements</li>
+          <li>To improve our services and guest experience</li>
+          <li>To send promotional offers (only if you opt-in)</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">3. Sharing of Information</h3>
+        <p>We do not sell or rent your personal information. However, we may share your data with:</p>
+        <ul class="policy-list">
+          <li>Government authorities, when required by law</li>
+          <li>Trusted third-party service providers (e.g., payment processors, booking platforms)</li>
+          <li>Legal authorities in case of disputes or legal obligations</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">4. Data Security</h3>
+        <p>We take appropriate measures to protect your personal information from unauthorized access, misuse, or disclosure. These include:</p>
+        <ul class="policy-list">
+          <li>Secure data storage</li>
+          <li>Limited access to personal data</li>
+          <li>Use of trusted payment gateways</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">5. Data Retention</h3>
+        <p>We retain your personal information only for as long as necessary to:</p>
+        <ul class="policy-list">
+          <li>Fulfill booking and legal requirements</li>
+          <li>Maintain records for regulatory compliance</li>
+          <li>Resolve disputes and enforce policies</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">6. Your Rights</h3>
+        <p>You have the right to:</p>
+        <ul class="policy-list">
+          <li>Access the personal data we hold about you</li>
+          <li>Request correction of inaccurate information</li>
+          <li>Request deletion of your data (subject to legal obligations)</li>
+          <li>Withdraw consent for marketing communications</li>
+        </ul>
+        <div class="policy-highlight">To exercise these rights, please contact us using the details below.</div>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">7. Cookies & Tracking Technologies</h3>
+        <p>If you use our website, we may use cookies to enhance your browsing experience. You can control cookie preferences through your browser settings.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">8. Third-Party Links</h3>
+        <p>Our website or communications may include links to third-party websites. We are not responsible for the privacy practices of those sites.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">9. Children's Privacy</h3>
+        <p>Our services are not directed to individuals under 18. We do not knowingly collect personal information from children.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">10. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted with a revised effective date.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">11. Contact Us</h3>
+        <div class="policy-highlight">
+          Munnar Galaxy Homestay<br>
+          Near Sengulam Dam, Muthuvankudi, Anachal, Munnar – 685565<br>
+          📞 +91-7306260197 &nbsp;|&nbsp; 📧 info@munnargalaxy.com
+        </div>
+      </div>
+
+      <p style="font-size:0.82rem;color:rgba(245,240,232,0.5);line-height:1.8;margin-top:1.5rem;font-style:italic;">By booking or staying with us, you agree to the terms of this Privacy Policy.</p>
+
+    </div>
+    <div class="policy-modal-footer">
+      <p>Effective Date: 15.09.2026 &nbsp;·&nbsp; Munnar Galaxy Homestay</p>
+      <button class="btn-sm" onclick="closePrivacyPolicy()">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANCELLATION POLICY MODAL -->
+<div class="cancel-modal-overlay" id="cancellationPolicyModal" onclick="if(event.target===this)closeCancellationPolicy()">
+  <div class="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cpModalTitle">
+    <div class="policy-modal-header">
+      <p class="policy-modal-eyebrow">Munnar Galaxy Homestay</p>
+      <h2 class="policy-modal-title" id="cpModalTitle">Cancellation Policy</h2>
+      <button class="policy-modal-close" onclick="closeCancellationPolicy()" aria-label="Close">✕</button>
+    </div>
+    <div class="policy-modal-body">
+
+      <p style="font-size:0.9rem;color:rgba(245,240,232,0.65);line-height:1.85;font-weight:300;margin-bottom:2rem;">We understand that travel plans can change. Our cancellation policy is designed to be fair to both our guests and our homestay operations.</p>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">1. Cancellation by Guest</h3>
+        <ul class="policy-list">
+          <li><strong style="color:var(--gold)">15 days or more before check-in:</strong> Full refund (100%) of the booking amount.</li>
+          <li><strong style="color:var(--gold)">7–14 days before check-in:</strong> 50% refund of the booking amount.</li>
+          <li><strong style="color:var(--gold)">Less than 7 days before check-in:</strong> No refund.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">2. No-Show Policy</h3>
+        <ul class="policy-list">
+          <li>In case of a no-show (guest does not arrive on the check-in date without prior notice), the full booking amount will be charged and no refund will be provided.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">3. Early Departure</h3>
+        <ul class="policy-list">
+          <li>If guests choose to check out before the scheduled departure date, no refund will be issued for the unused nights.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">4. Date Change / Rescheduling</h3>
+        <ul class="policy-list">
+          <li>Date changes are subject to availability and must be requested at least 7 days prior to check-in.</li>
+          <li>Only one rescheduling is allowed per booking.</li>
+          <li>Price differences (if any) must be paid by the guest.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">5. Cancellation by Homestay</h3>
+        <ul class="policy-list">
+          <li>In rare cases where Munnar Galaxy Homestay must cancel a booking due to unforeseen circumstances (natural disasters, maintenance issues, etc.), guests will receive a full refund or the option to reschedule.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">6. Refund Process</h3>
+        <ul class="policy-list">
+          <li>Refunds will be processed within 5–7 business days via the original payment method.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">7. Peak Season Policy</h3>
+        <ul class="policy-list">
+          <li>During peak seasons, holidays, and long weekends, stricter cancellation terms may apply. Guests will be informed at the time of booking.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">8. Force Majeure</h3>
+        <ul class="policy-list">
+          <li>No refunds will be issued for cancellations due to events beyond control (weather disruptions, travel bans, strikes, etc.), but rescheduling may be offered subject to availability.</li>
+        </ul>
+      </div>
+
+      <div class="policy-highlight" style="margin-top:1rem;">
+        For any cancellation or modification requests, please contact us directly via phone or email.<br><br>
+        By confirming your booking, you agree to the above cancellation policy.
+      </div>
+
+    </div>
+    <div class="policy-modal-footer">
+      <p>Munnar Galaxy Homestay &nbsp;·&nbsp; Anachal, Munnar – 685565</p>
+      <button class="btn-sm" onclick="closeCancellationPolicy()">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING POLICY MODAL -->
+<div class="policy-modal-overlay" id="bookingPolicyModal" onclick="if(event.target===this)closeBookingPolicy()">
+  <div class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="bpModalTitle">
+    <div class="policy-modal-header">
+      <p class="policy-modal-eyebrow">Munnar Galaxy Homestay</p>
+      <h2 class="policy-modal-title" id="bpModalTitle">Booking Policy</h2>
+      <button class="policy-modal-close" onclick="closeBookingPolicy()" aria-label="Close">✕</button>
+    </div>
+    <div class="policy-modal-body">
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Reservation & Confirmation</h3>
+        <ul class="policy-list">
+          <li>All reservations are subject to availability and are confirmed only upon receipt of the required advance payment.</li>
+          <li>A booking confirmation email will be sent within 24 hours of receiving your payment.</li>
+          <li>Please ensure your check-in and check-out dates are correct before making payment, as date changes are subject to availability.</li>
+          <li>Bookings made through third-party platforms (MakeMyTrip, Booking.com, etc.) are governed by those platforms' individual policies in addition to ours.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Advance Payment</h3>
+        <ul class="policy-list">
+          <li>A minimum advance of <strong style="color:var(--gold)">50% of the total stay amount</strong> is required to confirm your booking.</li>
+          <li>The remaining balance is to be settled on or before check-in at the property.</li>
+          <li>Payments can be made via UPI, NEFT/IMPS bank transfer, or cash on arrival for walk-in guests.</li>
+          <li>Advance payments are non-transferable to another guest or property.</li>
+        </ul>
+        <div class="policy-highlight">
+          Bank transfers & UPI: Please share your payment screenshot on WhatsApp (+91 XXXXX XXXXX) or email info@munnargalaxy.com for faster confirmation.
+        </div>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Cancellation & Refund</h3>
+        <ul class="policy-list">
+          <li><strong style="color:var(--gold)">More than 7 days before check-in:</strong> Full refund of advance payment, minus a 5% processing fee.</li>
+          <li><strong style="color:var(--gold)">3–7 days before check-in:</strong> 50% of advance payment refunded.</li>
+          <li><strong style="color:var(--gold)">Less than 3 days before check-in:</strong> No refund on advance payment.</li>
+          <li><strong style="color:var(--gold)">No-show:</strong> The full booking amount (advance + balance) will be charged.</li>
+          <li>Refunds, where applicable, are processed within 5–7 working days to the original payment method.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Check-In & Check-Out</h3>
+        <ul class="policy-list">
+          <li>Standard check-in time: <strong style="color:var(--gold)">1:00 PM</strong></li>
+          <li>Standard check-out time: <strong style="color:var(--gold)">11:00 AM</strong></li>
+          <li>Early check-in or late check-out may be arranged subject to availability, with an additional charge per hour.</li>
+          <li>A valid government-issued photo ID (Aadhaar, Passport, Driving Licence) is mandatory for all guests at check-in.</li>
+          <li>Please inform us in advance if you expect to arrive after 8:00 PM.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Guest Guidelines</h3>
+        <ul class="policy-list">
+          <li>Munnar Galaxy Homestay is a family-friendly establishment. We respectfully request all guests to maintain decorum on the premises.</li>
+          <li>Outside food and alcohol may be subject to restrictions in certain areas of the property — please inquire at check-in.</li>
+          <li>Pets are not permitted on the property.</li>
+          <li>Smoking is strictly prohibited inside rooms and common indoor spaces.</li>
+          <li>Guests are responsible for any damage caused to property, furniture, or fixtures during their stay.</li>
+          <li>Quiet hours are observed between 10:00 PM and 7:00 AM.</li>
+        </ul>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Force Majeure & Exceptional Circumstances</h3>
+        <p>In the event of unforeseen circumstances such as natural calamities, landslides, government-imposed restrictions, or other force majeure events affecting travel to Munnar, we will work with guests on a case-by-case basis to reschedule or provide a credit note. Monetary refunds under such circumstances remain at the discretion of the management.</p>
+      </div>
+
+      <div class="policy-section">
+        <h3 class="policy-section-title">Contact Us</h3>
+        <p>For any booking-related queries, modifications, or assistance, please reach us at:</p>
+        <div class="policy-highlight">
+          📧 info@munnargalaxy.com &nbsp;|&nbsp; 🌐 munnargalaxy.com<br>
+          📍 Near Sengulam Dam, Muthuvankudi, Anachal, Munnar – 685565
+        </div>
+      </div>
+
+    </div>
+    <div class="policy-modal-footer">
+      <p>Last updated: January 2025 &nbsp;·&nbsp; Policies subject to change without prior notice.</p>
+      <button class="btn-sm" onclick="closeBookingPolicy()">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img src="" alt="Gallery Image" class="lightbox-img" id="lightboxImg">
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notify" id="notify">✦ Enquiry sent! We'll reach you within 24 hours.</div>
+
+
+
+<?php get_footer(); ?>
